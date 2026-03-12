@@ -1,0 +1,642 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+        /* Стиль для якорной кнопки */
+        .anchor-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #43688c 0%, #78ace0 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 104, 140, 0.3);
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .anchor-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(67, 104, 140, 0.4);
+            background: linear-gradient(135deg, #2a4460 0%, #004085 100%);
+        }
+        
+        .anchor-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .anchor-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Стиль для блока с кнопкой */
+        .anchor-section {
+            text-align: center;
+            padding: 30px 0;
+            margin: 30px 0;
+            background: linear-gradient(to right, rgba(248, 249, 250, 0.9), rgba(233, 236, 239, 0.9));
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .anchor-section h2 {
+            color: #2a4460;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .anchor-section p {
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+        }
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f3f3;
+    color: #333;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    flex: 1;
+}
+
+/* Header Styles */
+.header-content {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin-top: 80px;
+}
+
+.colored-block2 {
+    background-image: url(../image_for_site/Tachka2.jpeg);
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    border-radius: 0px;
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.header-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    max-width: 600px;
+}
+
+.btn {
+    background: linear-gradient(135deg, #43688c 0%, #78ace0 100%);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(67, 104, 140, 0.3);
+    margin: 20px 0;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: #004085;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(67, 104, 140, 0.4);
+    background: linear-gradient(135deg, #2a4460 0%, #004085 100%);
+}
+
+.menu a.active {
+    color: #004085;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: #43688c;
+    font-family: 'Roboto', 'Arial', 'Calibri', 'Trebuchet MS', 'sans-serif';
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.nav-center {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    margin: 0 20px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+}
+
+.logo a {
+    text-decoration: none;
+    color: #ffffff;
+    transition: color 0.3s;
+}
+
+.logo a:hover {
+    color: #004085;
+}
+
+/* Форма поиска */
+.search-form {
+    display: flex;
+    width: 100%;
+    max-width: 400px;
+    background-color: white;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.search-btn {
+    background-color: #78ace0;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    color: white;
+    font-size: 1.2rem;
+    transition: background-color 0.3s;
+}
+
+.search-btn:hover {
+    background-color: #004085;
+}
+
+/* Меню */
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+}
+
+.menu a {
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #ffffff;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: #004085;
+}
+
+/* Features Section - 3 БЛОКА В ЛИНИЮ НА ДЕСКТОПЕ, В СТОЛБИК НА МОБИЛЬНЫХ */
+.features-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 40px 0;
+    padding: 0 15px;
+    flex-wrap: wrap;
+}
+
+.feature-block {
+    background-color: #78ace0;
+    box-shadow: 3px 5px 12px #43688c;
+    padding: 30px 20px;
+    border-radius: 5px;
+    color: white;
+    text-align: center;
+    transition: transform 0.3s;
+    flex: 1;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 300px; /* Минимальная ширина блока */
+}
+
+.feature-block:hover {
+    transform: translateY(-5px);
+}
+
+.feature-block h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.feature-block h3 {
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+/* Sale Section */
+.sale-section {
+    text-align: center;
+    margin: 60px 0;
+    padding: 0 15px;
+}
+
+.sale-section h1 {
+    color: #43688c;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.sale-section hr {
+    border: none;
+    height: 2px;
+    background-color: #43688c;
+    margin: 0 auto 30px;
+    width: 100px;
+}
+
+.sale-banner {
+    max-width: 100%;
+    height: auto;
+    box-shadow: 3px 5px 50px #43688c;
+    border-radius: 10px;
+}
+
+/* Products Section - 3 ТОВАРА В ЛИНИЮ НА ДЕСКТОПЕ, В СТОЛБИК НА МОБИЛЬНЫХ */
+.products-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    margin: 40px 0;
+    padding: 0 15px;
+    flex-wrap: wrap;
+}
+
+.product-card {
+    background-color: #78ace0;
+    box-shadow: 3px 5px 50px #43688c;
+    padding: 20px;
+    border-radius: 5px;
+    color: white;
+    text-align: center;
+    transition: transform 0.3s;
+    flex: 1;
+    min-width: 300px; /* Минимальная ширина карточки товара */
+    margin-bottom: 25px;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card h3 {
+    font-size: 1.2rem;
+    margin: 10px 0 5px 0;
+    color: white;
+}
+
+.product-card p {
+    font-size: 1rem;
+    color: #e0e0e0;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #e0e0e0;
+    font-size: 1.1rem;
+}
+
+.new-price {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.product-card img {
+    width: 100%;
+    max-width: 200px;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.btn_t {
+    background-color: #43688c;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.btn_t:hover {
+    background-color: #004085;
+}
+
+/* Footer */
+.footer {
+    background-color: #43688c;
+    color: white;
+    padding: 30px 0;
+    margin-top: auto;
+    width: 100%;
+}
+
+.footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer h3 {
+    margin-bottom: 10px;
+    font-weight: normal;
+}
+
+/* Mobile Styles - БЛОКИ В СТОЛБИК */
+@media screen and (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+        position: relative;
+    }
+
+    .nav-left,
+    .nav-center,
+    .nav-right {
+        width: 100%;
+        margin: 10px 0;
+        justify-content: center;
+    }
+
+    .nav-center {
+        order: 3;
+        margin-top: 15px;
+    }
+
+    .search-form {
+        max-width: 100%;
+    }
+
+    .menu {
+        flex-direction: column;
+        gap: 15px;
+        margin: 15px 0;
+        width: 100%;
+    }
+
+    .header-content {
+        height: 250px;
+        margin-top: 0;
+    }
+
+    .header-content h1 {
+        font-size: 2rem;
+    }
+
+    .header-content h3 {
+        font-size: 1rem;
+    }
+
+    /* БЛОКИ В СТОЛБИК на мобильных */
+    .features-grid {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .feature-block {
+        width: 100%;
+        min-width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .products-grid {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .product-card {
+        width: 100%;
+        min-width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .sale-banner {
+        width: 100%;
+    }
+
+    .footer .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Уменьшаем размеры блоков на мобильных */
+    .feature-block {
+        padding: 20px 15px;
+        min-height: 150px;
+    }
+
+    .feature-block h2 {
+        font-size: 1.3rem;
+    }
+
+    .feature-block h3 {
+        font-size: 0.9rem;
+    }
+
+    .product-card {
+        padding: 20px 15px;
+    }
+
+    .product-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .product-card p {
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .header-content {
+        height: 200px;
+    }
+
+    .header-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .header-content h3 {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    /* Блоки в столбик на очень маленьких экранах */
+    .features-grid {
+        gap: 15px;
+    }
+
+    .products-grid {
+        gap: 15px;
+    }
+
+    .feature-block {
+        padding: 15px 10px;
+        min-height: 130px;
+    }
+
+    .feature-block h2 {
+        font-size: 1.1rem;
+    }
+
+    .feature-block h3 {
+        font-size: 0.8rem;
+    }
+
+    .product-card {
+        padding: 15px 10px;
+    }
+    
+    .anchor-section {
+        padding: 20px 10px;
+    }
+    
+    .anchor-section h2 {
+        font-size: 1.4rem;
+    }
+    
+    .anchor-btn {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+}
+
+/* Средние экраны (планшеты) */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .features-grid {
+        gap: 15px;
+    }
+    
+    .feature-block {
+        min-width: 280px;
+    }
+    
+    .products-grid {
+        gap: 15px;
+    }
+    
+    .product-card {
+        min-width: 280px;
+    }
+}
+
+/* Hamburger menu for mobile */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .menu {
+        display: none;
+        width: 100%;
+    }
+
+    .menu.active {
+        display: flex;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+}

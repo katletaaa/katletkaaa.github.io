@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoUP - Главная</title>
+    <link rel="stylesheet" href="css/Style1.css">
+
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-left">
+                <strong class="logo">
+                    <img class="img" src="image_for_site/logo_not_fon.png" alt="AutoUP Logo">
+                    <a href="Syte.html">AutoUP</a>
+                </strong>
+            </div>
+
+            <!-- Поиск справа от логотипа -->
+            <div class="nav-center">
+                <form class="search-form" id="searchForm">
+                    <input type="text" placeholder="Поиск товаров..." class="search-input" id="searchInput">
+                    <button type="submit" class="search-btn">🔍</button>
+                </form>
+            </div>
+
+            <!-- Меню справа -->
+            <div class="nav-right">
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <ul class="menu" id="menu">
+                    <li><a href="Syte.html" class="active">Главная</a></li>
+                    <li><a href="Katalog.html">Каталог</a></li>
+                    <li><a href="Korzina.html">Корзина</a></li>
+                    <li><a href="Onas.html">О нас</a></li>
+                    <li><a href="php/kabinet.php">Личный кабинет</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="header-content">
+            <div class="colored-block2">
+                <h1>Лучшие цены</h1>
+                <h3>Покупка у нас в интернет-магазине — это самый короткий путь запчастей от производителя до конечного покупателя</h3>
+                <a href="Katalog.html" class="btn">Перейти в каталог</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Три блока ВСЕГДА в линию на десктопе, в столбик на мобильных -->
+        <div class="features-grid">
+            <div class="feature-block">
+                <h2>Низкие цены</h2>
+                <h3>Цены от поставщиков. Без посредников и переплат</h3>
+            </div>
+            <div class="feature-block">
+                <h2>Гарантии</h2>
+                <h3>Заводская гарантия на весь товар</h3>
+            </div>
+            <div class="feature-block">
+                <h2>Скидки</h2>
+                <h3>Начисляем бонусы при оплате СБП</h3>
+            </div>
+        </div>
+
+        <div class="sale-section">
+            <h1>Распродажа</h1>
+            <hr>
+            <img src="./image_for_site/sale.jpg" alt="Скидка" class="sale-banner">
+        </div>
+
+        <!-- Три товара ВСЕГДА в линию на десктопе, в столбик на мобильных -->
+        <div class="products-grid">
+            <div class="product-card">
+               <img src="./image_for_site/parf.jpeg" alt="Парфюм">
+               <h3>AVENTIS 8 МЛ.</h3>
+               <p>АВТОПАРФЮМ</p>
+            <div class="product-price">
+                <span class="old-price">4000 руб.</span>
+                <span class="new-price">349 руб.</span>
+            </div>
+            <button class="btn_t">Купить</button>
+            </div>     
+            <div class="product-card">
+                <img src="./image_for_site/stak.png" alt="Подстаканник">
+               <h3>ПОДСТАКАННИК</h3>
+               <p>В АВТОМОБИЛЬ</p>
+            <div class="product-price">
+                <span class="old-price">2000 руб.</span>
+                <span class="new-price">749 руб.</span>
+            </div>
+            <button class="btn_t">Купить</button>
+            </div>
+            <div class="product-card">
+                <img src="./image_for_site/tel.jpeg" alt="Держатель">
+               <h3>ДЕРЖАТЕЛЬ</h3>
+               <p>ДЛЯ ТЕЛЕФОНА</p>
+            <div class="product-price">
+                <span class="old-price">1500 руб.</span>
+                <span class="new-price">649 руб.</span>
+            </div>
+            <button class="btn_t">Купить</button>
+            </div>
+        </div>
+        
+        <!-- ЯКОРНАЯ ССЫЛКА НА КАТАЛОГ -->
+        <div class="anchor-section">
+            <h2>🚗 Хотите увидеть больше товаров?</h2>
+            <p>В нашем каталоге представлен полный ассортимент автозапчастей, аксессуаров и расходных материалов для вашего автомобиля</p>
+            
+            <!-- ЯКОРНАЯ КНОПКА С ПЕРЕДАЧЕЙ ПАРАМЕТРА -->
+            <a href="Katalog.html#tovar" class="anchor-btn">
+                📦 Перейти к товарам
+            </a>
+            
+            <p style="margin-top: 15px; font-size: 0.9em; color: #777;">
+                Нажмите, чтобы перейти в полный каталог товаров
+            </p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <h3>г. Москва, ул. Автозаводская, д. 15</h3>
+            <h3>Тел.: +7 (495) 123-45-67</h3>
+            <h3>Email: info@autoup.ru</h3>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const menu = document.getElementById('menu');
+
+        hamburger.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const menuLinks = document.querySelectorAll('.menu a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    menu.classList.remove('active');
+                }
+            });
+        });
+
+        // Обработка формы поиска
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('searchInput');
+
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const searchTerm = searchInput.value.trim();
+            
+            if (searchTerm !== '') {
+                // Перенаправляем в каталог с поисковым запросом
+                window.location.href = `Katalog.html?search=${encodeURIComponent(searchTerm)}`;
+            }
+        });
+        
+        // Анимация для якорной кнопки
+        document.addEventListener('DOMContentLoaded', function() {
+            const anchorBtn = document.querySelector('.anchor-btn');
+            if (anchorBtn) {
+                anchorBtn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.03)';
+                });
+                
+                anchorBtn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoUP - Каталог</title>
+    <link rel="stylesheet" href="css/StyleKatalog.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="nav-left">
+            <strong class="logo">
+                <img class="img" src="image_for_site/logo_not_fon.png" alt="AutoUP">
+                <a href="Syte.html">AutoUP</a>
+            </strong>
+        </div>
+
+        <!-- Поиск как на главной -->
+        <div class="nav-center">
+            <form class="search-form" id="searchForm">
+                <input type="text" placeholder="Поиск товаров..." class="search-input" id="searchInput">
+                <button type="submit" class="search-btn">🔍</button>
+            </form>
+        </div>
+
+        <!-- Меню с названиями как в каталоге -->
+        <div class="nav-right">
+            <ul class="menu">
+                <li><a href="Syte.html">Главная</a></li>
+                <li>
+                <li><a href="Katalog.html" class="active">Каталог</a></li>
+                    <a href="Korzina.html">Корзина 
+                        <span id="cartCount" class="cart-count">0</span>
+                    </a>
+                </li>
+                <li><a href="Onas.html">О нас</a></li>
+                <li><a href="php/Kabinet.php">Личный кабинет</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<main class="catalog-container">
+    <h1 class="page-title">Каталог автозапчастей</h1>
+    <a href="Syte.html" class="btn">Перейти на главную</a>
+
+    <div class="filters">
+        <div class="filter-group">
+            <h3>Категории</h3>
+            <div class="filter-options">
+                <div class="filter-option active" data-filter="category" data-value="all">Все</div>
+                <div class="filter-option" data-filter="category" data-value="Двигатель">Двигатель</div>
+                <div class="filter-option" data-filter="category" data-value="Тормозная система">Тормозная система</div>
+                <div class="filter-option" data-filter="category" data-value="Подвеска">Подвеска</div>
+                <div class="filter-option" data-filter="category" data-value="Электрика">Электрика</div>
+                <div class="filter-option" data-filter="category" data-value="Кузовные детали">Кузовные детали</div>
+            </div>
+        </div>
+        
+        <div class="filter-group">
+            <h3>Марка автомобиля</h3>
+            <div class="filter-options">
+                <div class="filter-option active" data-filter="brand" data-value="all">Все</div>
+                <div class="filter-option" data-filter="brand" data-value="Toyota">Toyota</div>
+                <div class="filter-option" data-filter="brand" data-value="Honda">Honda</div>
+                <div class="filter-option" data-filter="brand" data-value="BMW">BMW</div>
+                <div class="filter-option" data-filter="brand" data-value="Mercedes">Mercedes</div>
+                <div class="filter-option" data-filter="brand" data-value="Audi">Audi</div>
+            </div>
+        </div>
+        
+        <div class="filter-group">
+            <h3>Цена</h3>
+            <div class="filter-options">
+                <div class="filter-option active" data-filter="price" data-value="all">Любая</div>
+                <div class="filter-option" data-filter="price" data-value="0-1000">До 1000 руб.</div>
+                <div class="filter-option" data-filter="price" data-value="1000-5000">1000-5000 руб.</div>
+                <div class="filter-option" data-filter="price" data-value="5000-10000">5000-10000 руб.</div>
+                <div class="filter-option" data-filter="price" data-value="10000+">Свыше 10000 руб.</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="tovar" class="catalog-grid">
+        <!-- Товар 1 -->
+        <div class="product-card" data-category="Двигатель" data-brand="Toyota" data-price="850">
+            <div class="product-image">
+                <img src="image_for_site/maslfil.jpeg" alt="масляный фильтр">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Масляный фильтр</h3>
+                <p class="product-description">Высококачественный масляный фильтр для большинства автомобилей. Обеспечивает отличную фильтрацию и долгий срок службы.</p>
+                <div class="product-price">850 руб.</div>
+                <button class="add-to-cart" data-id="1" data-title="Масляный фильтр" data-price="850" data-image="image_for_site/maslfil.jpeg">В корзину</button>
+            </div>
+        </div>
+        
+        <!-- Товар 2 -->
+        <div class="product-card" data-category="Тормозная система" data-brand="Honda" data-price="2450">
+            <div class="product-image">
+                <img src="image_for_site/tormkol.jpeg" alt="тормозные колодки">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Тормозные колодки</h3>
+                <p class="product-description">Передние тормозные колодки, керамические. Отличное торможение без скрипа и пыли.</p>
+                <div class="product-price">2 450 руб.</div>
+                <button class="add-to-cart" data-id="2" data-title="Тормозные колодки" data-price="2450" data-image="image_for_site/tormkol.jpeg">В корзину</button>
+            </div>
+        </div>
+        
+        <!-- Товар 3 -->
+        <div class="product-card" data-category="Электрика" data-brand="BMW" data-price="5200">
+            <div class="product-image">
+                <img src="image_for_site/akkum.jpeg" alt="Аккумулятор">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Аккумулятор</h3>
+                <p class="product-description">Аккумулятор 70 Ач, необслуживаемый. Высокая пусковая мощность, долгий срок службы.</p>
+                <div class="product-price">5 200 руб.</div>
+                <button class="add-to-cart" data-id="3" data-title="Аккумулятор" data-price="5200" data-image="image_for_site/akkum.jpeg">В корзину</button>
+            </div>
+        </div>
+        
+        <!-- Товар 4 -->
+        <div class="product-card" data-category="Двигатель" data-brand="Mercedes" data-price="1850">
+            <div class="product-image"> 
+                <img src="image_for_site/svechi.jpeg" alt="свечи">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Свечи зажигания</h3>
+                <p class="product-description">Иридиевые свечи зажигания, набор из 4 шт. Улучшенное воспламенение, экономия топлива.</p>
+                <div class="product-price">1 850 руб.</div>
+                <button class="add-to-cart" data-id="4" data-title="Свечи зажигания" data-price="1850" data-image="image_for_site/svechi.jpeg">В корзину</button>
+            </div>
+        </div>
+        
+        <!-- Товар 5 -->
+        <div class="product-card" data-category="Двигатель" data-brand="Audi" data-price="950">
+            <div class="product-image" style="background-color: #78ace0; color: white; display: flex; align-items: center; justify-content: center;">
+                <span>Изображение товара</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Воздушный фильтр</h3>
+                <p class="product-description">Воздушный фильтр салона с угольным элементом. Очищает воздух от пыли и аллергенов.</p>
+                <div class="product-price">950 руб.</div>
+                <button class="add-to-cart" data-id="5" data-title="Воздушный фильтр" data-price="950">В корзину</button>
+            </div>
+        </div>
+        
+        <!-- Товар 6 -->
+        <div class="product-card" data-category="Подвеска" data-brand="Toyota" data-price="4750">
+            <div class="product-image" style="background-color: #78ace0; color: white; display: flex; align-items: center; justify-content: center;">
+                <span>Изображение товара</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Амортизаторы</h3>
+                <p class="product-description">Передние амортизаторы, газомасляные. Комфортная езда и отличная управляемость.</p>
+                <div class="product-price">4 750 руб.</div>
+                <button class="add-to-cart" data-id="6" data-title="Амортизаторы" data-price="4750">В корзину</button>
+            </div>
+        </div>
+        
+        <!-- Товар 7 -->
+        <div class="product-card" data-category="Двигатель" data-brand="Honda" data-price="3200">
+            <div class="product-image" style="background-color: #78ace0; color: white; display: flex; align-items: center; justify-content: center;">
+                <span>Изображение товара</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Ремень ГРМ</h3>
+                <p class="product-description">Ремень газораспределительного механизма. Высококачественный резинотехнический материал.</p>
+                <div class="product-price">3 200 руб.</div>
+                <button class="add-to-cart" data-id="7" data-title="Ремень ГРМ" data-price="3200">В корзину</button>
+            </div>
+        </div>
+        
+        <!-- Товар 8 -->
+        <div class="product-card" data-category="Кузовные детали" data-brand="BMW" data-price="8500">
+            <div class="product-image" style="background-color: #78ace0; color: white; display: flex; align-items: center; justify-content: center;">
+                <span>Изображение товара</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Фара передняя</h3>
+                <p class="product-description">Левая фара головного света, ксенон. Яркий свет, долгий срок службы, оригинальное качество.</p>
+                <div class="product-price">8 500 руб.</div>
+                <button class="add-to-cart" data-id="8" data-title="Фара передняя" data-price="8500">В корзину</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <h3>г. Москва, ул. Автозаводская, д. 15</h3>
+        <h3>Тел.: +7 (495) 123-45-67</h3>
+        <h3>Email: info@autoup.ru</h3>
+    </div>
+</footer>
+
+<script>
+    // Ключ для localStorage - ТОТ ЖЕ САМЫЙ КАК В КОРЗИНЕ
+    const CART_KEY = 'autoup_cart';
+    
+    // Функция получения корзины
+    function getCart() {
+        const cart = localStorage.getItem(CART_KEY);
+        return cart ? JSON.parse(cart) : [];
+    }
+    
+    // Функция сохранения корзины
+    function saveCart(cart) {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        updateCartCount();
+    }
+    
+    // Функция обновления счетчика в шапке
+    function updateCartCount() {
+        const cart = getCart();
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const cartCount = document.getElementById('cartCount');
+        if (cartCount) {
+            cartCount.textContent = totalItems;
+            cartCount.style.display = totalItems > 0 ? 'inline-block' : 'none';
+        }
+    }
+    
+    // Функция добавления товара в корзину
+    function addToCart(productId, title, price, image = '') {
+        const cart = getCart();
+        const existingItem = cart.find(item => item.id == productId);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                id: productId,
+                title: title,
+                price: parseInt(price),
+                image: image,
+                quantity: 1
+            });
+        }
+        
+        saveCart(cart);
+        showNotification('Товар добавлен в корзину!');
+        updateCartButtons();
+        return cart;
+    }
+    
+    // Функция обновления вида кнопок "В корзину"
+    function updateCartButtons() {
+        const cart = getCart();
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        
+        addToCartButtons.forEach(button => {
+            const productId = button.dataset.id;
+            const itemInCart = cart.find(item => item.id == productId);
+            
+            if (itemInCart) {
+                button.textContent = `В корзине (${itemInCart.quantity})`;
+                button.classList.add('added');
+            } else {
+                button.textContent = 'В корзину';
+                button.classList.remove('added');
+            }
+        });
+    }
+    
+    // Функция показа уведомления
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: #43688c;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 9999;
+            animation: slideIn 0.3s ease-out;
+            font-weight: 600;
+            max-width: 300px;
+        `;
+        
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease-out';
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 2000);
+    }
+    
+    // Функции для фильтрации товаров
+    let currentFilters = {
+        category: 'all',
+        brand: 'all',
+        price: 'all',
+        search: ''
+    };
+    
+    function applyFilters() {
+        const products = document.querySelectorAll('.product-card');
+        let visibleCount = 0;
+        
+        products.forEach(product => {
+            const category = product.dataset.category;
+            const brand = product.dataset.brand;
+            const price = parseInt(product.dataset.price);
+            const title = product.querySelector('.product-title').textContent.toLowerCase();
+            const description = product.querySelector('.product-description').textContent.toLowerCase();
+            const searchTerm = currentFilters.search.toLowerCase();
+            
+            let show = true;
+            
+            if (currentFilters.category !== 'all' && category !== currentFilters.category) {
+                show = false;
+            }
+            
+            if (currentFilters.brand !== 'all' && brand !== currentFilters.brand) {
+                show = false;
+            }
+            
+            if (currentFilters.price !== 'all') {
+                const priceRange = currentFilters.price;
+                if (priceRange === '0-1000' && price > 1000) show = false;
+                if (priceRange === '1000-5000' && (price < 1000 || price > 5000)) show = false;
+                if (priceRange === '5000-10000' && (price < 5000 || price > 10000)) show = false;
+                if (priceRange === '10000+' && price <= 10000) show = false;
+            }
+            
+            if (currentFilters.search !== '') {
+                if (!title.includes(searchTerm) && !description.includes(searchTerm)) {
+                    show = false;
+                }
+            }
+            
+            if (show) {
+                product.classList.remove('hidden');
+                visibleCount++;
+            } else {
+                product.classList.add('hidden');
+            }
+        });
+        
+        const noResults = document.getElementById('noResults');
+        const catalogGrid = document.querySelector('.catalog-grid');
+        
+        if (visibleCount === 0) {
+            if (!noResults) {
+                const message = document.createElement('div');
+                message.id = 'noResults';
+                message.className = 'no-results';
+                message.innerHTML = '<h3>Товаров не найдено</h3><p>Попробуйте изменить параметры фильтрации или введите другой поисковый запрос</p>';
+                catalogGrid.appendChild(message);
+            }
+        } else if (noResults) {
+            noResults.remove();
+        }
+    }
+    
+    function setupFilters() {
+        const filterOptions = document.querySelectorAll('.filter-option');
+        
+        filterOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const filterType = this.dataset.filter;
+                const filterValue = this.dataset.value;
+                
+                const parentGroup = this.closest('.filter-group');
+                parentGroup.querySelectorAll('.filter-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                
+                this.classList.add('active');
+                currentFilters[filterType] = filterValue;
+                applyFilters();
+            });
+        });
+    }
+    
+    function setupSearch() {
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('searchInput');
+        
+        function performSearch() {
+            currentFilters.search = searchInput.value.trim();
+            applyFilters();
+        }
+        
+        if (searchForm) {
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                performSearch();
+            });
+        }
+        
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                if (this.value.trim() === '') {
+                    currentFilters.search = '';
+                    applyFilters();
+                }
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    performSearch();
+                }
+            });
+        }
+    }
+    
+    // Инициализация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        // Обновляем счетчик корзины
+        updateCartCount();
+        
+        // Обновляем вид кнопок "В корзину"
+        updateCartButtons();
+        
+        // Настраиваем фильтры
+        setupFilters();
+        
+        // Настраиваем поиск
+        setupSearch();
+        
+        // Обработка кнопок "В корзину"
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.dataset.id;
+                const productTitle = this.dataset.title;
+                const productPrice = this.dataset.price;
+                const productImage = this.dataset.image || '';
+                
+                addToCart(productId, productTitle, productPrice, productImage);
+            });
+        });
+        
+        // Обработка поисковой формы
+        const searchForm = document.getElementById('searchForm');
+        if (searchForm) {
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const searchTerm = document.getElementById('searchInput').value;
+                if (searchTerm.trim() !== '') {
+                    currentFilters.search = searchTerm;
+                    applyFilters();
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск пользователей и автомобилей - AutoUP</title>
+    <link rel="stylesheet" href="css/search_styles.css">
+    <style>
+        /* Основные стили как на главной странице */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Исправление для прижатия футера */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f3f3;
+            color: #333;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            flex: 1;
+        }
+        
+        /* Навигация как на главной */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: #43688c;
+            font-family: 'Roboto', 'Arial', 'Calibri', 'Trebuchet MS', 'sans-serif';
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo a {
+            text-decoration: none;
+            color: #ffffff;
+            transition: color 0.3s;
+        }
+        
+        .logo a:hover {
+            color: #004085;
+        }
+        
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .menu a {
+            text-decoration: none;
+            font-size: 1.1rem;
+            color: #ffffff;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .menu a:hover {
+            color: #004085;
+        }
+        
+        .menu a.active {
+            color: #004085;
+        }
+        
+        .menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #004085;
+        }
+        
+        /* Контейнер для поиска - исправленный */
+        .search-container {
+            max-width: 1200px;
+            margin: 100px auto 0;
+            padding: 0 20px 40px;
+            flex: 1 0 auto;
+            width: 100%;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #43688c;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 2px;
+            background-color: #43688c;
+            margin: 15px auto;
+        }
+        
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .search-section {
+            background: white;
+            border-radius: 5px;
+            padding: 30px;
+            box-shadow: 3px 5px 50px rgba(67, 104, 140, 0.2);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #43688c;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #43688c;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e8e8e8;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #43688c;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(67, 104, 140, 0.1);
+        }
+        
+        .form-note {
+            display: block;
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(67, 104, 140, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #43688c 0%, #78ace0 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(67, 104, 140, 0.4);
+            background: linear-gradient(135deg, #2a4460 0%, #004085 100%);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #43688c;
+            border: 2px solid #43688c;
+            box-shadow: none;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 104, 140, 0.2);
+        }
+        
+        .quick-links {
+            background: white;
+            border-radius: 5px;
+            padding: 40px;
+            box-shadow: 3px 5px 50px rgba(67, 104, 140, 0.2);
+            margin-top: 40px;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .link-card {
+            padding: 25px 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 3px 5px 12px rgba(67, 104, 140, 0.1);
+        }
+        
+        .link-card:hover {
+            transform: translateY(-5px);
+            border-color: #43688c;
+            box-shadow: 3px 5px 20px rgba(67, 104, 140, 0.3);
+            color: #43688c;
+            background: white;
+        }
+        
+        .link-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #43688c;
+        }
+        
+        .link-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* Футер точь-в-точь как на главной - исправленный */
+        .footer {
+            background-color: #43688c;
+            color: white;
+            padding: 30px 0;
+            margin-top: 0;
+            width: 100%;
+            flex-shrink: 0;
+            position: relative;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer h3 {
+            margin-bottom: 10px;
+            font-weight: normal;
+            font-size: 16px;
+        }
+        
+        /* Hamburger menu для мобильных */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        /* Адаптивность как на главной */
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+                position: relative;
+            }
+            
+            .hamburger {
+                display: flex;
+                position: absolute;
+                right: 20px;
+                top: 25px;
+            }
+            
+            .menu {
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+                margin: 15px 0;
+                width: 100%;
+            }
+            
+            .menu.active {
+                display: flex;
+            }
+            
+            .navbar {
+                flex-wrap: wrap;
+                position: relative;
+            }
+            
+            .logo {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .search-container {
+                margin: 20px auto 0;
+                padding: 0 15px 30px;
+            }
+            
+            .search-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .quick-links {
+                padding: 30px 20px;
+            }
+            
+            .links-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .footer {
+                padding: 20px 0;
+            }
+            
+            .footer .container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .footer h3 {
+                margin: 5px 0;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .search-container {
+                padding: 0 15px 25px;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .logo img {
+                height: 30px;
+                width: 30px;
+            }
+            
+            .search-section,
+            .quick-links {
+                padding: 20px 15px;
+            }
+            
+            .link-card {
+                padding: 20px 15px;
+            }
+            
+            .link-icon {
+                font-size: 32px;
+            }
+            
+            .link-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <header>
+        <nav class="navbar">
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <strong class="logo">
+                <img class="img" src="image_for_site/logo_not_fon.png" alt="AutoUP Logo">
+                <a href="Syte.html">AutoUP</a>
+            </strong>
+            <ul class="menu" id="menu">
+                <li><a href="Syte.html">Главная</a></li>
+                <li><a href="Katalog.html">Каталог</a></li>
+                <li><a href="Korzina.html">Корзина</a></li>
+                <li><a href="Onas.html">О нас</a></li>
+                <li><a href="php/Kabinet.php">Личный кабинет</a></li>
+                <li><a href="#" class="active">Поиск</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Основной контейнер -->
+    <div class="search-container">
+        <h1 class="page-title">Поиск в базе данных</h1>
+        
+        <div class="search-grid">
+            <!-- Поиск пользователя -->
+            <div class="search-section">
+                <h2 class="section-title">🔍 Поиск пользователя</h2>
+                <form class="search-form" method="POST" action="php/select_user.php">
+                    <div class="form-group">
+                        <label>Имя пользователя:</label>
+                        <input type="text" name="u_name" placeholder="Введите имя пользователя">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" name="u_email" placeholder="Введите email">
+                        <small class="form-note">Заполните хотя бы одно поле для поиска</small>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <span>🔎</span> Найти пользователя
+                        </button>
+                        <button type="button" onclick="window.location.href='php/all_users.php'" class="btn btn-secondary">
+                            <span>👥</span> Все пользователи
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Поиск автомобиля -->
+            <div class="search-section">
+                <h2 class="section-title">🚗 Поиск автомобиля</h2>
+                <form class="search-form" method="POST" action="php/select_car.php">
+                    <div class="form-group">
+                        <label>Марка:</label>
+                        <input type="text" name="brand" placeholder="Введите марку автомобиля">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Модель:</label>
+                        <input type="text" name="model" placeholder="Введите модель автомобиля">
+                        <small class="form-note">Заполните хотя бы одно поле для поиска</small>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <span>🔎</span> Найти автомобиль
+                        </button>
+                        <button type="button" onclick="window.location.href='php/all_cars.php'" class="btn btn-secondary">
+                            <span>🚘</span> Все автомобили
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Быстрые ссылки -->
+        <div class="quick-links">
+            <h2 class="section-title">⚡ Быстрые действия</h2>
+            <div class="links-grid">
+                <a href="php/register.php" class="link-card">
+                    <div class="link-icon">👤</div>
+                    <div class="link-text">Регистрация пользователя</div>
+                </a>
+                
+                <a href="php/add_car.php" class="link-card">
+                    <div class="link-icon">🚙</div>
+                    <div class="link-text">Добавить автомобиль</div>
+                </a>
+                
+                <a href="php/select_change.php" class="link-card">
+                    <div class="link-icon">✏️</div>
+                    <div class="link-text">Редактировать пользователей</div>
+                </a>
+                
+                <a href="php/select_change_car.php" class="link-card">
+                    <div class="link-icon">🔧</div>
+                    <div class="link-text">Редактировать автомобили</div>
+                </a>
+                
+                <a href="php/Kabinet.php" class="link-card">
+                    <div class="link-icon">🏠</div>
+                    <div class="link-text">Личный кабинет</div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер точь-в-точь как на главной - теперь прилегает к низу -->
+    <footer class="footer">
+        <div class="container">
+            <h3>г. Москва, ул. Автозаводская, д. 15</h3>
+            <h3>Тел.: +7 (495) 123-45-67</h3>
+            <h3>Email: info@autoup.ru</h3>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById('menu');
+            menu.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
